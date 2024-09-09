@@ -99,8 +99,9 @@ def run_lora(prompt, cfg_scale, steps, lora_repo, lora_name, randomize_seed, see
         pipe.unload_lora_weights()
         
     # Load LoRA weights
-    with calculateDuration(f"Loading LoRA weights for {lora_repo} {lora_name}"):
-       pipe.load_lora_weights(lora_repo, weight_name=lora_name)
+    if lora_repo and lora_name:
+        with calculateDuration(f"Loading LoRA weights for {lora_repo} {lora_name}"):
+            pipe.load_lora_weights(lora_repo, weight_name=lora_name)
 
     # Set random seed for reproducibility
     with calculateDuration("Randomizing seed"):
