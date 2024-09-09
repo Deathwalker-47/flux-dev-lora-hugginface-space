@@ -105,59 +105,33 @@ css="""
 """
 
 with gr.Blocks(css=css) as demo:
-    
-    with gr.Column(elem_id="col-container"):
-        gr.Markdown(f"""
-        # Simple flux with lora
-        """)
+    gr.Markdown("Flux with lora")
+    with gr.Row():
         
         with gr.Column():
+            prompt = gr.Text(label="Prompt", show_label=False, max_lines=1, placeholder="Enter your prompt", container=False)
+            lora_repo = gr.Text( label="Repo", max_lines=1, placeholder="Enter a lora repo", visible=True)        
+            lora_name = gr.Text( label="Weights", max_lines=1, placeholder="Enter a lora weights",visible=True)
+            run_button = gr.Button("Run", scale=0)
 
-            with gr.Row():
-                
-                prompt = gr.Text(
-                    label="Prompt",
-                    show_label=False,
-                    max_lines=1,
-                    placeholder="Enter your prompt",
-                    container=False,
-                )
-                
-                lora_repo = gr.Text(
-                        label="Repo",
-                        max_lines=1,
-                        placeholder="Enter a lora repo",
-                        visible=False,
-                    )
-                
-                lora_name = gr.Text(
-                        label="Weights",
-                        max_lines=1,
-                        placeholder="Enter a lora weights",
-                        visible=False,
-                    )
-                run_button = gr.Button("Run", scale=0)
+            with gr.Accordion("Advanced Settings", open=False):
 
-                with gr.Accordion("Advanced Settings", open=False):
+                with gr.Row():
+                    seed = gr.Slider(label="Seed", minimum=0, maximum=MAX_SEED, step=1, value=0, randomize=True)
+                    randomize_seed = gr.Checkbox(label="Randomize seed", value=True)
+                    lora_scale = gr.Slider(label="LoRA Scale", minimum=0, maximum=3, step=0.01, value=0.95)
 
-                    with gr.Row():
-                        seed = gr.Slider(label="Seed", minimum=0, maximum=MAX_SEED, step=1, value=0, randomize=True)
-                        randomize_seed = gr.Checkbox(label="Randomize seed", value=True)
-                        lora_scale = gr.Slider(label="LoRA Scale", minimum=0, maximum=3, step=0.01, value=0.95)
+                with gr.Row():
+                    width = gr.Slider(label="Width", minimum=256, maximum=1536, step=64, value=1024)
+                    height = gr.Slider(label="Height", minimum=256, maximum=1536, step=64, value=1024)
 
-                    with gr.Row():
-                        width = gr.Slider(label="Width", minimum=256, maximum=1536, step=64, value=1024)
-                        height = gr.Slider(label="Height", minimum=256, maximum=1536, step=64, value=1024)
+                with gr.Row():
+                    cfg_scale = gr.Slider(label="CFG Scale", minimum=1, maximum=20, step=0.5, value=3.5)
+                    steps = gr.Slider(label="Steps", minimum=1, maximum=50, step=1, value=28) 
 
-                    with gr.Row():
-                        cfg_scale = gr.Slider(label="CFG Scale", minimum=1, maximum=20, step=0.5, value=3.5)
-                        steps = gr.Slider(label="Steps", minimum=1, maximum=50, step=1, value=28)
-                    
-                    
-
-            with gr.Row():
-                progress_bar = gr.Markdown(elem_id="progress",visible=False)
-                result = gr.Image(label="Result", show_label=False)
+        with gr.Column():
+            progress_bar = gr.Markdown(elem_id="progress",visible=False)
+            result = gr.Image(label="Result", show_label=False)
 
     gr.on(
         triggers=[run_button.click, prompt.submit],
