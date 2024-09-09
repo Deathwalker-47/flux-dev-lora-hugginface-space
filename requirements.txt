@@ -1,6 +1,6 @@
-accelerate
-diffusers
-invisible_watermark
 torch
+git+https://github.com/huggingface/diffusers@3b604e8c384631e1f66a4fd9076ed5e7e2b08686
+spaces
 transformers
-xformers
+peft
+sentencepiece
