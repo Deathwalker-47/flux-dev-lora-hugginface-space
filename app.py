@@ -9,12 +9,15 @@ import json
 import logging
 from diffusers import DiffusionPipeline, AutoencoderTiny, AutoencoderKL
 from live_preview_helpers import calculate_shift, retrieve_timesteps, flux_pipe_call_that_returns_an_iterable_of_images
-
+from huggingface_hub import login
 from huggingface_hub import hf_hub_download, HfFileSystem, ModelCard, snapshot_download
 import copy
 import random
 import time
 
+HF_TOKEN = os.environ.get("HF_TOKEN")
+
+login(token=HF_TOKEN)
 
 # init
 dtype = torch.bfloat16
