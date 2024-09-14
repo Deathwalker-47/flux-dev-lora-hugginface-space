@@ -18,11 +18,6 @@ import boto3
 from io import BytesIO
 from datetime import datetime
 
-cache_path = path.join(path.dirname(path.abspath(__file__)), "models")
-os.environ["TRANSFORMERS_CACHE"] = cache_path
-os.environ["HF_HUB_CACHE"] = cache_path
-os.environ["HF_HOME"] = cache_path
-
 
 HF_TOKEN = os.environ.get("HF_TOKEN")
 
