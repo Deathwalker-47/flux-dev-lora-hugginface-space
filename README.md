@@ -1,5 +1,5 @@
 ---
-title: Flux With Lora
+title: flux-dev-multi-lora
 emoji: 🖼
 colorFrom: purple
 colorTo: red
