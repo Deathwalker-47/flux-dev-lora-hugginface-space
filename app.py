@@ -100,22 +100,24 @@ def run_lora(prompt, lora_strings_json,  cfg_scale, steps, randomize_seed, seed,
     # Load LoRA weights
     if lora_strings_json:
         try:
-            lora_strings_json = json.loads(lora_strings_json)
+            lora_configs = json.loads(lora_strings_json)
         except:
-            lora_strings_json = None
-    if lora_strings_json:
+            lora_configs = None
+    if lora_configs:
         with calculateDuration("Loading LoRA weights"):
             pipe.unload_lora_weights()
             adapter_names = []
-            for lora_info in lora_strings:
+            adapter_weights = []
+            for lora_info in lora_configs:
                     lora_repo = lora_info.get("repo")
                     weights = lora_info.get("weights")
                     adapter_name = lora_info.get("adapter_name")
+                    adapter_weight = lora_info.get("adapter_weight")
                     if lora_repo and weights and adapter_name:
                         # 加载 LoRA 权重
                         pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
                         adapter_names.append(adapter_name)
-            adapter_weights = [lora_scale] * len(adapter_names)
+                        adapter_weights.append(adapter_weight)
             pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
     
     # Set random seed for reproducibility
