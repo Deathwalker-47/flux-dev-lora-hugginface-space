@@ -114,6 +114,7 @@ def run_lora(prompt, lora_strings_json,  cfg_scale, steps, randomize_seed, seed,
     if lora_configs:
         with calculateDuration("Loading LoRA weights"):
             active_adapters = pipe.get_active_adapters()
+            print("get_active_adapters", active_adapters)
             adapter_names = []
             adapter_weights = []
             for lora_info in lora_configs:
@@ -122,10 +123,15 @@ def run_lora(prompt, lora_strings_json,  cfg_scale, steps, randomize_seed, seed,
                 adapter_name = lora_info.get("adapter_name")
                 adapter_weight = lora_info.get("adapter_weight")
                 if adapter_name in active_adapters:
+                    print(f"Adapter '{adapter_name}' is already loaded, skipping.")
                     continue
                 if lora_repo and weights and adapter_name:
                     # load lora
-                    pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
+                    try:
+                        pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
+                    except ValueError as e:
+                        print(f"Error loading LoRA adapter: {e}")
+                        continue
                     adapter_names.append(adapter_name)
                     adapter_weights.append(adapter_weight)
             # set lora weights
