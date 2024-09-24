@@ -69,6 +69,7 @@ def generate_image(prompt, steps, seed, cfg_scale, width, height, progress):
             guidance_scale=cfg_scale,
             width=width,
             height=height,
+            max_sequence_length=512,
             generator=generator,
         ).images[0]
     
