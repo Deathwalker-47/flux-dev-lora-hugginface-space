@@ -56,46 +56,14 @@ class calculateDuration:
         
 @spaces.GPU(duration=120)
 @torch.inference_mode()
-def generate_image(prompt, lora_strings_json, steps, seed, cfg_scale, width, height, progress):
+def generate_image(prompt, steps, seed, cfg_scale, width, height, progress):
+
+    gr.Info("Start to generate images ...")
+
     with calculateDuration(f"Make a new generator:{seed}"):
         pipe.to(device)
         generator = torch.Generator(device=device).manual_seed(seed)
 
-    # Load LoRA weights
-    pipe.unload_lora_weights()
-    lora_configs = None
-    if lora_strings_json:
-        try:
-            lora_configs = json.loads(lora_strings_json)
-        except:
-            gr.Warning("Parse lora config json failed")
-            print("parse lora config json failed")
-            
-        if lora_configs:
-            with calculateDuration("Loading LoRA weights"):
-                adapter_names = []
-                adapter_weights = []
-                for lora_info in lora_configs:
-                    lora_repo = lora_info.get("repo")
-                    weights = lora_info.get("weights")
-                    adapter_name = lora_info.get("adapter_name")
-                    adapter_weight = lora_info.get("adapter_weight")
-                    
-                    adapter_names.append(adapter_name)
-                    adapter_weights.append(adapter_weight)
-                    
-                    if lora_repo and weights and adapter_name:
-                        # load lora
-                        try:
-                            pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
-                        except ValueError as e:
-                            print(f"Error loading LoRA adapter: {e}")
-                            continue
-                        
-                # set lora weights
-                if len(adapter_names) > 0:
-                    pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
-                    
     with calculateDuration("Generating image"):
         # Generate image
         generated_image = pipe(
@@ -142,12 +110,48 @@ def run_lora(prompt, lora_strings_json,  cfg_scale, steps, randomize_seed, seed,
     if randomize_seed:
         with calculateDuration("Set random seed"):
             seed = random.randint(0, MAX_SEED)
-    
+
+    # Load LoRA weights
+    gr.Info("Start to load loras ...")
+    pipe.unload_lora_weights()
+    lora_configs = None
+    if lora_strings_json:
+        try:
+            lora_configs = json.loads(lora_strings_json)
+        except:
+            gr.Warning("Parse lora config json failed")
+            print("parse lora config json failed")
+            
+        if lora_configs:
+            with calculateDuration("Loading LoRA weights"):
+                adapter_names = []
+                adapter_weights = []
+                for lora_info in lora_configs:
+                    lora_repo = lora_info.get("repo")
+                    weights = lora_info.get("weights")
+                    adapter_name = lora_info.get("adapter_name")
+                    adapter_weight = lora_info.get("adapter_weight")
+                    
+                    adapter_names.append(adapter_name)
+                    adapter_weights.append(adapter_weight)
+                    
+                    if lora_repo and weights and adapter_name:
+                        # load lora
+                        try:
+                            pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
+                        except ValueError as e:
+                            print(f"Error loading LoRA adapter: {e}")
+                            continue
+                        
+                # set lora weights
+                if len(adapter_names) > 0:
+                    pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
+                    
     # Generate image
     error_message = ""
     try:
         print("Start applying for zeroGPU resources")
-        final_image = generate_image(prompt, lora_strings_json, steps, seed, cfg_scale, width, height, progress)
+        final_image = generate_image(prompt, steps, seed, cfg_scale, width, height, progress)
     except Exception as e:
         error_message =  str(e)
         gr.Error(error_message)
