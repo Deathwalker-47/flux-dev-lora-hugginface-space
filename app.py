@@ -73,7 +73,6 @@ def generate_image(prompt, lora_strings_json, steps, seed, cfg_scale, width, hei
             
         if lora_configs:
             with calculateDuration("Loading LoRA weights"):
-                print("get_active_adapters", active_adapters)
                 adapter_names = []
                 adapter_weights = []
                 for lora_info in lora_configs:
