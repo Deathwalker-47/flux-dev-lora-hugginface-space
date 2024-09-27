@@ -148,7 +148,8 @@ def run_lora(prompt, lora_strings_json,  cfg_scale, steps, randomize_seed, seed,
                     pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
                     # mark lora as used
                     pipe.fuse_lora(adapter_names=adapter_names)
-                    
+                    print("active adapters:", pipe.get_active_adapters())
+
     # Generate image
     error_message = ""
     try:
