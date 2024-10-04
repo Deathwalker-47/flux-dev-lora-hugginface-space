@@ -57,7 +57,7 @@ class calculateDuration:
         
 @spaces.GPU(duration=120)
 @torch.inference_mode()
-def generate_image(prompt, lora_strings_json, adapter_names, steps, seed, cfg_scale, width, height, progress):
+def generate_image(prompt, lora_strings_json,  steps, seed, cfg_scale, width, height, progress):
 
     lora_configs = None
     adapter_names = []
@@ -178,7 +178,7 @@ def run_lora(prompt, lora_strings_json,  cfg_scale, steps, randomize_seed, seed,
     error_message = ""
     try:
         print("Start applying for zeroGPU resources")
-        final_image = generate_image(prompt, lora_strings_json, adapter_names, steps, seed, cfg_scale, width, height, progress)
+        final_image = generate_image(prompt, lora_strings_json, steps, seed, cfg_scale, width, height, progress)
     except Exception as e:
         error_message =  str(e)
         gr.Error(error_message)
