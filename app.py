@@ -238,7 +238,10 @@ with gr.Blocks(css=css) as demo:
             result = gr.Image(label="Result", show_label=False)
             seed_output = gr.Text(label="Seed")
             json_text = gr.Text(label="Result JSON")
-
+        gr.Markdown("**Disclaimer:**")
+        gr.Markdown(
+            "This demo is only for research purpose. Jiuface cannot be held responsible for the generation of NSFW (Not Safe For Work) content through the use of this demo. Users are solely responsible for any content they create, and it is their obligation to ensure that it adheres to appropriate and ethical standards. Jiuface provides the tools, but the responsibility for their use lies with the individual user."
+        )
     inputs = [
         prompt,
         lora_strings_json,
