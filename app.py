@@ -320,5 +320,8 @@ with gr.Blocks(css=css) as demo:
         inputs=inputs,
         outputs=outputs
     )
-
-demo.queue().launch()
+    
+try:
+    demo.queue().launch()
+except:
+   print("demo exception ...")
