@@ -162,9 +162,15 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
             seed = random.randint(0, MAX_SEED)
 
     # Load LoRA weights
-    gr.Info("Start to load loras ...")
+    gr.Info("Start to load LoRA ...")
+    
+    with calculateDuration("Unloading LoRA"):
+        pipe.unload_lora_weights()
+        img2img.unload_lora_weights()
+    
     lora_configs = None
     adapter_names = []
+    
     if lora_strings_json:
         try:
             lora_configs = json.loads(lora_strings_json)
