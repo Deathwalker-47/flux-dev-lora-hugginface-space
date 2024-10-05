@@ -1,5 +1,5 @@
 torch
-git+https://github.com/huggingface/diffusers@3b604e8c384631e1f66a4fd9076ed5e7e2b08686
+git+https://github.com/huggingface/diffusers@aa73072f1f7014635e3de916cbcf47858f4c37a0
 spaces
 transformers
 peft
