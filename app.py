@@ -92,7 +92,7 @@ def generate_image(orginal_image, prompt, adapter_names,  steps, seed, image_str
                 width=width,
                 height=height,
                 generator=generator,
-                joint_attention_kwargs={"scale": lora_scale}
+                joint_attention_kwargs={"scale": 1}
             ).images[0]
         else:
             generated_image = pipe(
@@ -103,6 +103,7 @@ def generate_image(orginal_image, prompt, adapter_names,  steps, seed, image_str
                 height=height,
                 max_sequence_length=512,
                 generator=generator,
+                joint_attention_kwargs={"scale": 1}
             ).images[0]
     
     progress(99, "Generate image success!")
