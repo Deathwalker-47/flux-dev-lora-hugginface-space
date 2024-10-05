@@ -27,7 +27,7 @@ login(token=HF_TOKEN)
 import diffusers
 
 # init
-dtype = torch.float16  # use float16 for fast generate
+dtype = torch.bfloat16
 device = "cuda" if torch.cuda.is_available() else "cpu"
 base_model = "black-forest-labs/FLUX.1-dev"
 
