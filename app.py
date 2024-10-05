@@ -192,8 +192,8 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                                 img2img.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
                             else:
                                 pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
-                        except ValueError as e:
-                            print(f"Attempt {attempt+1}/{retry_count} failed to load LoRA adapter: {e}")
+                        except:
+                            print("load lora error")
                 
                 # set lora weights
                 if len(adapter_names) > 0:
