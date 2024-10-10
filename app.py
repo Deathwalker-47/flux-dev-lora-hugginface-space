@@ -20,6 +20,8 @@ import boto3
 from io import BytesIO
 import re
 import json
+import random
+import string
 
 # Login Hugging Face Hub
 HF_TOKEN = os.environ.get("HF_TOKEN")
@@ -143,6 +145,9 @@ def upload_image_to_r2(image, account_id, access_key, secret_key, bucket_name):
         print("upload thumbnail finish", thumbnail_file)
     return image_file
 
+def generate_random_4_digit_string():
+    return ''.join(random.choices(string.digits, k=4))
+    
 def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, steps, randomize_seed, seed, width, height, upload_to_r2, account_id, access_key, secret_key, bucket, progress=gr.Progress(track_tqdm=True)):
     print("run_lora", prompt, lora_strings_json, cfg_scale, steps, width, height)
     gr.Info("Starting process")
@@ -165,7 +170,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
         
     lora_configs = None
     adapter_names = []
-    
+    lora_names = []
     if lora_strings_json:
         try:
             lora_configs = json.loads(lora_strings_json)
@@ -174,30 +179,34 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
             print("parse lora config json failed")
             
         if lora_configs:
+           
             with calculateDuration("Loading LoRA weights"):
                 adapter_weights = []
-                for lora_info in lora_configs:
+
+                for idx, lora_info in enumerate(lora_configs):
                     lora_repo = lora_info.get("repo")
                     weights = lora_info.get("weights")
                     adapter_name = lora_info.get("adapter_name")
+                    lora_name = f"lora_{generate_random_4_digit_string()}"
+                    lora_names.append(load_image)
                     adapter_weight = lora_info.get("adapter_weight")
                     adapter_names.append(adapter_name)
                     adapter_weights.append(adapter_weight)
                     if lora_repo and weights and adapter_name:
                         try:
                             if img2img_model:
-                                img2img_pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
+                                img2img_pipe.load_lora_weights(lora_repo, weight_name=weights, low_cpu_mem_usage=True,  adapter_name=lora_name)
                             else:
-                                txt2img_pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=adapter_name)
+                                txt2img_pipe.load_lora_weights(lora_repo, weight_name=weights, low_cpu_mem_usage=True,  adapter_name=lora_name)
                         except:
                             print("load lora error")
                 
                 # set lora weights
                 if len(adapter_names) > 0:
                     if img2img_model:
-                        img2img_pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
+                        img2img_pipe.set_adapters(lora_names, adapter_weights=adapter_weights)
                     else:
-                        txt2img_pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
+                        txt2img_pipe.set_adapters(lora_names, adapter_weights=adapter_weights)
 
     print(txt2img_pipe.get_active_adapters())
     
