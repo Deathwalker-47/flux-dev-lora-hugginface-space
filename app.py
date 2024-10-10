@@ -167,7 +167,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
     with calculateDuration("Unloading LoRA"):
         img2img_pipe.unload_lora_weights()
         txt2img_pipe.unload_lora_weights()
-    print(pipe.get_active_adapters())
+    print(txt2img_pipe.get_active_adapters())
     
     lora_configs = None
     adapter_names = []
