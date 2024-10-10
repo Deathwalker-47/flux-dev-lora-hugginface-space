@@ -159,7 +159,10 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
 
     # Load LoRA weights
     gr.Info("Start to load LoRA ...")
-    
+    with calculateDuration("Unloading LoRA"):
+        img2img_pipe.unload_lora_weights()
+        txt2img_pipe.unload_lora_weights()
+        
     lora_configs = None
     adapter_names = []
     
@@ -196,6 +199,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                     else:
                         txt2img_pipe.set_adapters(adapter_names, adapter_weights=adapter_weights)
 
+    print(txt2img_pipe.get_active_adapters())
     
     # Generate image
     error_message = ""
