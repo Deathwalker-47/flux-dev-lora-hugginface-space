@@ -166,9 +166,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
     gr.Info("Start to load LoRA ...")
     with calculateDuration("Unloading LoRA"):
         img2img_pipe.unload_lora_weights()
-        # img2img_pipe.unload_lora()
         txt2img_pipe.unload_lora_weights()
-        txt2img_pipe.unload_lora()
         
     print(txt2img_pipe.get_active_adapters())
     list_adapters_component_wise = txt2img_pipe.get_list_adapters()
@@ -237,7 +235,9 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
             result = {"status": "success", "message": "Image generated but not uploaded"}
     else:
         result = {"status": "failed", "message": error_message}
-
+    
+    txt2img_pipe.delete_adapters(lora_names)
+    
     gr.Info("Completed！")
     progress(100, "Completed!")
     torch.cuda.empty_cache() 
