@@ -166,7 +166,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
     gr.Info("Start to load LoRA ...")
     with calculateDuration("Unloading LoRA"):
         img2img_pipe.unload_lora_weights()
-        img2img_pipe.unload_lora()
+        # img2img_pipe.unload_lora()
         txt2img_pipe.unload_lora_weights()
         txt2img_pipe.unload_lora()
         
