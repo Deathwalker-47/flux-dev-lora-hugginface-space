@@ -190,7 +190,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                     adapter_name = lora_info.get("adapter_name")
                     
                     lora_name = generate_random_4_digit_string()
-                    lora_names.append(load_image)
+                    lora_names.append(lora_name)
                     adapter_weight = lora_info.get("adapter_weight")
                     adapter_names.append(adapter_name)
                     adapter_weights.append(adapter_weight)
