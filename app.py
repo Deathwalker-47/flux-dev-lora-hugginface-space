@@ -167,7 +167,8 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
     with calculateDuration("Unloading LoRA"):
         img2img_pipe.unload_lora_weights()
         txt2img_pipe.unload_lora_weights()
-        
+    print(pipe.get_active_adapters())
+    
     lora_configs = None
     adapter_names = []
     lora_names = []
@@ -187,7 +188,8 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                     lora_repo = lora_info.get("repo")
                     weights = lora_info.get("weights")
                     adapter_name = lora_info.get("adapter_name")
-                    lora_name = f"lora_{generate_random_4_digit_string()}"
+                    
+                    lora_name = generate_random_4_digit_string()
                     lora_names.append(load_image)
                     adapter_weight = lora_info.get("adapter_weight")
                     adapter_names.append(adapter_name)
@@ -202,7 +204,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                             print("load lora error")
                 
                 # set lora weights
-                if len(adapter_names) > 0:
+                if len(lora_names) > 0:
                     if img2img_model:
                         img2img_pipe.set_adapters(lora_names, adapter_weights=adapter_weights)
                     else:
