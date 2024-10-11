@@ -38,9 +38,9 @@ base_model = "black-forest-labs/FLUX.1-dev"
 # load pipe
 
 txt2img_pipe = DiffusionPipeline.from_pretrained(base_model, torch_dtype=dtype)
-txt2img_pipe.__class__.load_lora_into_transformer = classmethod(load_lora_into_transformer)
-txt2img_pipe = txt2img_pipe.to(device)
 
+txt2img_pipe = txt2img_pipe.to(device)
+txt2img_pipe.__class__.load_lora_into_transformer = classmethod(load_lora_into_transformer)
 
 MAX_SEED = 2**32 - 1
 
