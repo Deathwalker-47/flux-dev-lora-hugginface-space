@@ -68,44 +68,6 @@ class calculateDuration:
             print(f"Elapsed time: {self.elapsed_time:.6f} seconds")
         
 
-def generate_image(orginal_image, prompt, adapter_names,  steps, seed, image_strength, cfg_scale, width, height, progress):
-
-    
-    gr.Info("Start to generate images ...")
-    with calculateDuration(f"Make a new generator: {seed}"):
-        # txt2img_pipe.to(device)  
-        generator = torch.Generator(device=device).manual_seed(seed)
-    
-    with calculateDuration("Generating image"):
-        # Generate image
-        joint_attention_kwargs = {"scale": 1}
-        if orginal_image:
-            generated_image = img2img_pipe(
-                prompt=prompt,
-                image=orginal_image,
-                strength=image_strength,
-                num_inference_steps=steps,
-                guidance_scale=cfg_scale,
-                width=width,
-                height=height,
-                generator=generator,
-                joint_attention_kwargs=joint_attention_kwargs
-            ).images[0]
-        else:
-            generated_image = txt2img_pipe(
-                prompt=prompt,
-                num_inference_steps=steps,
-                guidance_scale=cfg_scale,
-                width=width,
-                height=height,
-                max_sequence_length=512,
-                generator=generator,
-                joint_attention_kwargs=joint_attention_kwargs
-            ).images[0]
-    torch.cuda.empty_cache() 
-    progress(99, "Generate image success!")
-    return generated_image
-
 
 def upload_image_to_r2(image, account_id, access_key, secret_key, bucket_name):
     with calculateDuration("Upload images"):
@@ -152,8 +114,6 @@ def generate_random_4_digit_string():
 def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, steps, randomize_seed, seed, width, height, upload_to_r2, account_id, access_key, secret_key, bucket, progress=gr.Progress(track_tqdm=True)):
     print("run_lora", prompt, lora_strings_json, cfg_scale, steps, width, height)
     gr.Info("Starting process")
-    
-    torch.cuda.empty_cache() 
     img2img_model = False
     orginal_image = None
     if image_url:
@@ -214,18 +174,46 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                         img2img_pipe.set_adapters(lora_names, adapter_weights=adapter_weights)
                     else:
                         txt2img_pipe.set_adapters(lora_names, adapter_weights=adapter_weights)
-
-    print(txt2img_pipe.get_active_adapters())
     
     # Generate image
     error_message = ""
     try:
-        print("Start applying for zeroGPU resources")
-        final_image = generate_image(orginal_image, prompt, adapter_names, steps, seed, image_strength, cfg_scale, width, height, progress)
+        gr.Info("Start to generate images ...")
+        with calculateDuration(f"Make a new generator: {seed}"):
+            generator = torch.Generator(device=device).manual_seed(seed)
+        
+        with calculateDuration("Generating image"):
+            # Generate image
+            joint_attention_kwargs = {"scale": 1}
+            
+            if orginal_image:
+                final_image = img2img_pipe(
+                    prompt=prompt,
+                    image=orginal_image,
+                    strength=image_strength,
+                    num_inference_steps=steps,
+                    guidance_scale=cfg_scale,
+                    width=width,
+                    height=height,
+                    generator=generator,
+                    joint_attention_kwargs=joint_attention_kwargs
+                ).images[0]
+            else:
+                final_image = txt2img_pipe(
+                    prompt=prompt,
+                    num_inference_steps=steps,
+                    guidance_scale=cfg_scale,
+                    width=width,
+                    height=height,
+                    max_sequence_length=512,
+                    generator=generator,
+                    joint_attention_kwargs=joint_attention_kwargs
+                ).images[0]
+ 
     except Exception as e:
         error_message =  str(e)
         gr.Error(error_message)
-        print("Run error", e)
+        print("fatal error", e)
         final_image = None
         
     if final_image:
@@ -236,12 +224,9 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
             result = {"status": "success", "message": "Image generated but not uploaded"}
     else:
         result = {"status": "failed", "message": error_message}
-    
-    txt2img_pipe.delete_adapters(lora_names)
-    
+        
     gr.Info("Completed！")
     progress(100, "Completed!")
-    torch.cuda.empty_cache() 
     return final_image, seed, json.dumps(result)
 
 # Gradio interface
