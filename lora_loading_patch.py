@@ -1,3 +1,4 @@
+# ruff: noqa
 from diffusers.utils import (
     convert_unet_state_dict_to_peft,
     get_peft_kwargs,
@@ -114,3 +115,4 @@ def load_lora_into_transformer(
             _pipeline.enable_model_cpu_offload()
         elif is_sequential_cpu_offload:
             _pipeline.enable_sequential_cpu_offload()
+        # Unsafe code />
