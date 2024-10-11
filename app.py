@@ -73,7 +73,7 @@ def generate_image(orginal_image, prompt, adapter_names,  steps, seed, image_str
     
     gr.Info("Start to generate images ...")
     with calculateDuration(f"Make a new generator: {seed}"):
-        txt2img_pipe.to(device)  
+        # txt2img_pipe.to(device)  
         generator = torch.Generator(device=device).manual_seed(seed)
     
     with calculateDuration("Generating image"):
