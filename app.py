@@ -79,8 +79,8 @@ def upload_image_to_r2(image, account_id, access_key, secret_key, bucket_name):
             aws_secret_access_key=secret_key
         )
     
-        current_time = datetime.now().strftime("%Y/%m/%d/%H%M%S")
-        image_file = f"generated_images/{current_time}_{random.randint(0, MAX_SEED)}.png"
+        current_time = datetime.now().strftime("%Y/%m/%d/%H/%M/%S")
+        image_file = f"generated_images/{current_time}/{random.randint(0, MAX_SEED)}.png"
         buffer = BytesIO()
         image.save(buffer, "PNG")
         buffer.seek(0)
@@ -108,7 +108,6 @@ def generate_random_4_digit_string():
     return ''.join(random.choices(string.digits, k=4))
 
 @spaces.GPU(duration=120)
-
 def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, steps, randomize_seed, seed, width, height, upload_to_r2, account_id, access_key, secret_key, bucket, progress=gr.Progress(track_tqdm=True)):
     print("run_lora", prompt, lora_strings_json, cfg_scale, steps, width, height)
     gr.Info("Starting process")
