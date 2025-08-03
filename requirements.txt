@@ -1,6 +1,6 @@
 torch
 torchvision==0.19.1
-diffusers
+git+https://github.com/huggingface/diffusers.git
 spaces
 transformers==4.44.0
 accelerate==0.33.0
