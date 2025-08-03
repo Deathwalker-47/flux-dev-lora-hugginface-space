@@ -202,7 +202,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
         
     gr.Info("Completed！")
     progress(100, "Completed!")
-    return final_image, seed, json.dumps(result)
+    return json.dumps(result)
 
 # Gradio interface
 
@@ -247,9 +247,8 @@ with gr.Blocks(css=css) as demo:
         
 
         with gr.Column():
-            result = gr.Image(label="Result", show_label=False)
-            seed_output = gr.Text(label="Seed")
             json_text = gr.Text(label="Result JSON")
+            
     gr.Markdown("**Disclaimer:**")
     gr.Markdown(
         "This demo is only for research purpose. This space owner cannot be held responsible for the generation of NSFW (Not Safe For Work) content through the use of this demo. Users are solely responsible for any content they create, and it is their obligation to ensure that it adheres to appropriate and ethical standards. This space owner provides the tools, but the responsibility for their use lies with the individual user."
@@ -272,7 +271,7 @@ with gr.Blocks(css=css) as demo:
         bucket
     ]
 
-    outputs = [result, seed_output, json_text]
+    outputs = [json_text]
 
     run_button.click(
         fn=run_lora,
