@@ -33,8 +33,8 @@ dtype = torch.bfloat16
 device = "cuda:0"
 
 print(device)
-base_model = "black-forest-labs/FLUX.1-dev"
-
+#base_model = "black-forest-labs/FLUX.1-dev"
+base_model = "black-forest-labs/FLUX.1-Krea-dev"
 # load pipe
 
 txt2img_pipe = DiffusionPipeline.from_pretrained(base_model, torch_dtype=dtype)
