@@ -23,6 +23,7 @@ import json
 import random
 import string
 from diffusers import FluxPipeline
+from huggingface_hub import hf_hub_download
 
 
 # Login Hugging Face Hub
@@ -158,7 +159,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                     if lora_repo and weights and adapter_name:
                         try:
                             #txt2img_pipe.to(device)
-                            txt2img_pipe.load_lora_weights(lora_repo, weight_name=weights, adapter_name=lora_name)
+                            txt2img_pipe.load_lora_weights(hf_hub_download(lora_repo, weights), adapter_name=lora_name
                         except:
                             print("load lora error")
                 
