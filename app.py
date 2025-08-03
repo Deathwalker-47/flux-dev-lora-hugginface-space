@@ -127,7 +127,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
     with calculateDuration("Unloading LoRA"):
         txt2img_pipe.to(device)
         txt2img_pipe.unload_lora_weights()
-    print(device)
+    
     lora_configs = None
     adapter_names = []
     lora_names = []
@@ -246,7 +246,7 @@ with gr.Blocks(css=css) as demo:
         
 
         with gr.Column():
-            result = gr.Image(label="Result", show_label=False)
+            # result = gr.Image(label="Result", show_label=False)
             seed_output = gr.Text(label="Seed")
             json_text = gr.Text(label="Result JSON")
     gr.Markdown("**Disclaimer:**")
