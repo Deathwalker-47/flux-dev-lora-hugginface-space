@@ -198,6 +198,7 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
             result = {"status": "success", "message": "Image generated but not uploaded"}
     else:
         result = {"status": "failed", "message": error_message}
+        final_image = None
         
     gr.Info("Completed！")
     progress(100, "Completed!")
@@ -246,7 +247,7 @@ with gr.Blocks(css=css) as demo:
         
 
         with gr.Column():
-            # result = gr.Image(label="Result", show_label=False)
+            result = gr.Image(label="Result", show_label=False)
             seed_output = gr.Text(label="Seed")
             json_text = gr.Text(label="Result JSON")
     gr.Markdown("**Disclaimer:**")
