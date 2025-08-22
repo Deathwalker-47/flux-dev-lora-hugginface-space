@@ -128,7 +128,6 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
     # Load LoRA weights
     gr.Info("Start to load LoRA ...")
     with calculateDuration("Unloading LoRA"):
-        txt2img_pipe.to(device)
         txt2img_pipe.unload_lora_weights()
     
     lora_configs = None
@@ -162,7 +161,6 @@ def run_lora(prompt, image_url, lora_strings_json, image_strength,  cfg_scale, s
                             txt2img_pipe.load_lora_weights(hf_hub_download(lora_repo, weights), adapter_name=lora_name)
                         except:
                             print("load lora error")
-                
                 # set lora weights
                 #if len(lora_names) > 0:
                     #txt2img_pipe.to(device)
