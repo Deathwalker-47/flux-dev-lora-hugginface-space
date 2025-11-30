@@ -247,14 +247,9 @@ def run_lora(
 
 # Gradio interface
 
-css="""
-#col-container {
-    margin: 0 auto;
-    max-width: 640px;
-}
-"""
 
-with gr.Blocks(css=css) as demo:
+
+with gr.Blocks() as demo:
     gr.Markdown("flux-dev-multi-lora")
     with gr.Row():
         
