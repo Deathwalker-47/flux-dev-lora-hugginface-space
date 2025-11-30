@@ -4,7 +4,7 @@ emoji: 🖼
 colorFrom: purple
 colorTo: red
 sdk: gradio
-sdk_version: 4.42.0
+sdk_version: 6.0.1
 app_file: app.py
 license: apache-2.0
 ---
