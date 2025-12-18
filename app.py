@@ -230,20 +230,23 @@ def run_lora(
         print("fatal error", e)
         image = None
 
-    result = {"status": "failed", "message": error_message} if image is None else {"status": "success", "message": "Image generated but not uploaded"}
+    result = {"status": "failed", "message": error_message} if image is None else {"status": "success", "message": "Image generated but not uploaded", "seed": seed}
+    
     if image is not None and upload_to_r2:
         try:
             url = upload_image_to_r2(image, account_id, access_key, secret_key, bucket)
-            result = {"status": "success", "message": "upload image success", "url": url}
+            result = {"status": "success", "message": "upload image success", "url": url, "seed": seed}
         except Exception as e:
             err = f"Upload failed: {e}"
             gr.Warning(err)
             print(err)
-            result = {"status": "success", "message": "generated but upload failed"}
+            result = {"status": "success", "message": "generated but upload failed", "seed": seed}
 
     gr.Info("Completed！")
     progress(100, "Completed!")
-    return json.dumps(result)
+    
+    # CHANGED: Return both image AND json
+    return image, json.dumps(result)  # <--- THIS IS THE KEY CHANGE
 
 # Gradio interface
 
