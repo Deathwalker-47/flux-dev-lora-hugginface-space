@@ -44,7 +44,7 @@ device = "cuda:0"
 
 
 
-base_model = "black-forest-labs/FLUX.1-Canny-dev-lora"
+base_model = "black-forest-labs/FLUX.1-dev"
 
 
 
